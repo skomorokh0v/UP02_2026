@@ -97,6 +97,7 @@ dotnet run --project src/BuildingMaterialsShop
 
 ## Документация
 
+- Отчёт по практике: `Отчет по УП.02.2026 Фамилия.pdf` (+ `.docx`)
 - ER-диаграммы: `docs/er/ER_<domain>.pdf`
 - Блок-схемы алгоритмов (ГОСТ 19.701-90): `docs/flowcharts/Flowchart_<domain>.pdf`
 - Диаграммы прецедентов: `docs/usecase/<domain>/1 ДиаграммаПрецедентов Фамилия.pdf` (+ исходник `.drawio`)
