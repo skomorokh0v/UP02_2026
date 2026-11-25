@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="usecase" name="Диаграмма прецедентов">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="system" value="Информационная система «ВелосипедДрайв»" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;strokeColor=#6A5ACD;fillColor=none;verticalAlign=top;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="280" y="54" width="1064" height="810" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_guest" value="Гость" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;fontStyle=1;strokeColor=#4B0082;" vertex="1" parent="1">
+          <mxGeometry x="84" y="94" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_client" value="Авторизированный&lt;br&gt;клиент" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;fontStyle=1;strokeColor=#4B0082;" vertex="1" parent="1">
+          <mxGeometry x="84" y="274" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_manager" value="Менеджер" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;fontStyle=1;strokeColor=#4B0082;" vertex="1" parent="1">
+          <mxGeometry x="84" y="436" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_admin" value="Администратор" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;fontStyle=1;strokeColor=#4B0082;" vertex="1" parent="1">
+          <mxGeometry x="84" y="706" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_login" value="Авторизация" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F3F0FF;strokeColor=#4B0082;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="322" y="74" width="336" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_search" value="Поиск товаров" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F3F0FF;strokeColor=#4B0082;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="322" y="182" width="336" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_sort" value="Сортировка товаров" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F3F0FF;strokeColor=#4B0082;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="322" y="290" width="336" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_filter" value="Фильтрация товаров" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F3F0FF;strokeColor=#4B0082;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="322" y="398" width="336" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_logout" value="Выход из учётной записи" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F3F0FF;strokeColor=#4B0082;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="322" y="506" width="336" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_upload" value="Загрузка изображения товара" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F3F0FF;strokeColor=#4B0082;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="322" y="614" width="336" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_check" value="Проверка учётных данных" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F3F0FF;strokeColor=#4B0082;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="840" y="128" width="364" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_view" value="Просмотр товаров" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F3F0FF;strokeColor=#4B0082;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="840" y="236" width="364" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_orders" value="Просмотр заказов" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F3F0FF;strokeColor=#4B0082;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="840" y="344" width="364" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_edit_product" value="Добавление и редактирование товара" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F3F0FF;strokeColor=#4B0082;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="826" y="449" width="392" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_delete_product" value="Удаление товара" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F3F0FF;strokeColor=#4B0082;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="840" y="560" width="364" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_edit_order" value="Добавление и редактирование заказа" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F3F0FF;strokeColor=#4B0082;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="826" y="665" width="392" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_delete_order" value="Удаление заказа" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F3F0FF;strokeColor=#4B0082;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="840" y="776" width="364" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_0" value="" style="endArrow=none;html=1;strokeColor=#4A4A4A;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="actor_guest" target="uc_view">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_1" value="" style="endArrow=none;html=1;strokeColor=#4A4A4A;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="actor_client" target="uc_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_2" value="" style="endArrow=none;html=1;strokeColor=#4A4A4A;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="actor_client" target="uc_logout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_3" value="" style="endArrow=none;html=1;strokeColor=#4A4A4A;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="actor_manager" target="uc_search">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_4" value="" style="endArrow=none;html=1;strokeColor=#4A4A4A;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="actor_manager" target="uc_sort">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_5" value="" style="endArrow=none;html=1;strokeColor=#4A4A4A;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="actor_manager" target="uc_filter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_6" value="" style="endArrow=none;html=1;strokeColor=#4A4A4A;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="actor_manager" target="uc_orders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_7" value="" style="endArrow=none;html=1;strokeColor=#4A4A4A;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="actor_admin" target="uc_upload">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_8" value="" style="endArrow=none;html=1;strokeColor=#4A4A4A;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="actor_admin" target="uc_edit_product">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_9" value="" style="endArrow=none;html=1;strokeColor=#4A4A4A;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="actor_admin" target="uc_delete_product">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_10" value="" style="endArrow=none;html=1;strokeColor=#4A4A4A;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="actor_admin" target="uc_edit_order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_11" value="" style="endArrow=none;html=1;strokeColor=#4A4A4A;rounded=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="actor_admin" target="uc_delete_order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_0" value="" style="endArrow=block;endFill=0;html=1;strokeColor=#4B0082;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_client" target="actor_guest">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_1" value="" style="endArrow=block;endFill=0;html=1;strokeColor=#4B0082;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_manager" target="actor_client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_2" value="" style="endArrow=block;endFill=0;html=1;strokeColor=#4B0082;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_admin" target="actor_manager">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_0" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#666666;rounded=0;" edge="1" parent="1" source="uc_login" target="uc_check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_1" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#666666;rounded=0;" edge="1" parent="1" source="uc_search" target="uc_view">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_2" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#666666;rounded=0;" edge="1" parent="1" source="uc_sort" target="uc_view">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_3" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#666666;rounded=0;" edge="1" parent="1" source="uc_filter" target="uc_view">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_4" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#666666;rounded=0;" edge="1" parent="1" source="uc_upload" target="uc_edit_product">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

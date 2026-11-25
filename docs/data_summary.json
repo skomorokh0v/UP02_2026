@@ -1,0 +1,133 @@
+{
+  "bicycles": {
+    "app": "BicycleShop",
+    "db": "BicycleShopDB",
+    "company": "ООО «ВелосипедДрайв»",
+    "domain": "Продажа велосипедов",
+    "products": 10,
+    "users": 10,
+    "pickup_points": 36,
+    "orders": 10,
+    "order_items": 20,
+    "missing_photos": [],
+    "corrections": [],
+    "categories": [
+      "Велосипед взрослый горный",
+      "Велосипед городской взрослый",
+      "Велосипед городской подростковый",
+      "Велосипед детский горный",
+      "Велосипед детский городской"
+    ],
+    "suppliers": [
+      "kari",
+      "ВелоСтрана",
+      "ПерспективаГрупп",
+      "Скилс",
+      "ЯндексМаркет"
+    ],
+    "manufacturers": [
+      "Aero",
+      "Fizard",
+      "NEXT",
+      "Shimano",
+      "Skill bike",
+      "Slash",
+      "kari"
+    ]
+  },
+  "toys": {
+    "app": "ToyShop",
+    "db": "ToyShopDB",
+    "company": "ООО «Мир игрушек»",
+    "domain": "Продажа игрушек",
+    "products": 10,
+    "users": 10,
+    "pickup_points": 36,
+    "orders": 10,
+    "order_items": 20,
+    "missing_photos": [],
+    "corrections": [],
+    "categories": [
+      "Детский музыкальный инструмент",
+      "Игровой набор",
+      "Конструктор",
+      "Машинка"
+    ],
+    "suppliers": [
+      "CHILITOY",
+      "Knauf",
+      "Pikeshop",
+      "Playbig",
+      "Vinylon"
+    ],
+    "manufacturers": [
+      "ABSпластик",
+      "BambiniFelici",
+      "Junion"
+    ]
+  },
+  "building": {
+    "app": "BuildingMaterialsShop",
+    "db": "BuildingMaterialsShopDB",
+    "company": "ООО «СтройМастер»",
+    "domain": "Продажа строительных материалов",
+    "products": 30,
+    "users": 10,
+    "pickup_points": 36,
+    "orders": 10,
+    "order_items": 20,
+    "missing_photos": [],
+    "corrections": [
+      {
+        "order": 7,
+        "from": "O43COU8",
+        "to": "O43COU"
+      }
+    ],
+    "categories": [
+      "Защита лица, глаз, головы",
+      "Общестроительные материалы",
+      "Ручной инструмент",
+      "Стеновые и фасадные материалы",
+      "Сухие строительные смеси и гидроизоляция"
+    ],
+    "suppliers": [
+      "Armero",
+      "Delta",
+      "Hesler",
+      "Husqvarna",
+      "KILIMGRIN",
+      "Knauf",
+      "MixMaster",
+      "RUIZ",
+      "Vinylon",
+      "Weber",
+      "Wenzo Roma",
+      "ВОЛМА",
+      "Изостронг",
+      "Исток",
+      "ЛСР",
+      "М500",
+      "Павловский завод"
+    ],
+    "manufacturers": [
+      "Armero",
+      "Delta",
+      "Hesler",
+      "Husqvarna",
+      "KILIMGRIN",
+      "Knauf",
+      "MixMaster",
+      "RUIZ",
+      "Vinylon",
+      "Weber",
+      "Wenzo Roma",
+      "ВОЛМА",
+      "Изостронг",
+      "Исток",
+      "ЛСР",
+      "М500",
+      "Павловский завод"
+    ]
+  }
+}

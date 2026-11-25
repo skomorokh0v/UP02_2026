@@ -1,0 +1,159 @@
+<Window x:Class="ShopApp.Views.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Товар"
+        Width="940" Height="830"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="White"
+        FontFamily="Arial"
+        Icon="/images/icon.ico">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="66" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="76" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}" Padding="24,0">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="FormTitleText" FontSize="20" FontWeight="Bold" Foreground="White" />
+                <TextBlock Text="Поля, отмеченные звёздочкой, обязательны для заполнения"
+                           FontSize="11" Foreground="#EDE9FF" Margin="0,3,0,0" />
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Grid Margin="24,18,24,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="560" />
+                    <ColumnDefinition Width="24" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="160" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel x:Name="IdPanel" Grid.Column="0">
+                            <TextBlock Text="ID товара" Style="{StaticResource FieldLabel}" />
+                            <TextBox x:Name="IdTextBox" IsReadOnly="True" Background="#F3F0FF" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Артикул *" Style="{StaticResource FieldLabel}" />
+                            <TextBox x:Name="ArticleBox" MaxLength="20" />
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Наименование товара *" Style="{StaticResource FieldLabel}" Margin="0,14,0,4" />
+                    <TextBox x:Name="NameBox" MaxLength="300" />
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Категория товара *" Style="{StaticResource FieldLabel}" />
+                            <ComboBox x:Name="CategoryBox" DisplayMemberPath="Name" SelectedValuePath="Id" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Поставщик *" Style="{StaticResource FieldLabel}" />
+                            <ComboBox x:Name="SupplierBox" DisplayMemberPath="Name" SelectedValuePath="Id" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Производитель *" Style="{StaticResource FieldLabel}" />
+                            <ComboBox x:Name="ManufacturerBox" DisplayMemberPath="Name" SelectedValuePath="Id" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Единица измерения *" Style="{StaticResource FieldLabel}" />
+                            <ComboBox x:Name="UnitBox" DisplayMemberPath="Name" SelectedValuePath="Id" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Цена, ₽ *" Style="{StaticResource FieldLabel}" />
+                            <TextBox x:Name="PriceBox" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Количество на складе *" Style="{StaticResource FieldLabel}" />
+                            <TextBox x:Name="StockBox" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="Скидка, % *" Style="{StaticResource FieldLabel}" />
+                            <TextBox x:Name="DiscountBox" />
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Описание товара" Style="{StaticResource FieldLabel}" Margin="0,14,0,4" />
+                    <TextBox x:Name="DescriptionBox" Height="94" AcceptsReturn="True"
+                             TextWrapping="Wrap" VerticalContentAlignment="Top"
+                             VerticalScrollBarVisibility="Auto" />
+
+                    <TextBlock x:Name="ErrorTextBlock" Foreground="{StaticResource ErrorBrush}"
+                               FontSize="12" TextWrapping="Wrap" Margin="0,12,0,0" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Фото товара" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource CardBorder}" Padding="10" Background="#FAF9FF">
+                        <StackPanel>
+                            <Border Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                                    Width="300" Height="200" HorizontalAlignment="Center">
+                                <Image x:Name="PhotoImage" Stretch="Uniform" />
+                            </Border>
+                            <TextBlock Text="Изображение автоматически уменьшается до 300×200 пикселей."
+                                       Style="{StaticResource SubtitleText}" TextWrapping="Wrap"
+                                       TextAlignment="Center" Margin="0,8,0,8" />
+                            <Button x:Name="SelectPhotoButton" Content="Выбрать изображение"
+                                    Style="{StaticResource SecondaryButton}" Click="SelectPhotoButton_Click" />
+                            <Button x:Name="RemovePhotoButton" Content="Удалить изображение"
+                                    Style="{StaticResource LinkButton}" Foreground="{StaticResource ErrorBrush}"
+                                    HorizontalAlignment="Center" Margin="0,8,0,0" Click="RemovePhotoButton_Click" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorder}" Background="#F3F0FF" Margin="0,16,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Подсказка" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" />
+                            <TextBlock Text="При отсутствии фотографии в списке выводится изображение-заглушка picture.png."
+                                       TextWrapping="Wrap" FontSize="11" Margin="0,6,0,0" />
+                            <TextBlock Text="При замене фотографии старый файл удаляется из папки приложения."
+                                       TextWrapping="Wrap" FontSize="11" Margin="0,6,0,0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="{StaticResource SoftBackgroundBrush}" Padding="24,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button x:Name="SaveButton" Content="Сохранить" Style="{StaticResource PrimaryButton}"
+                        Width="140" Height="42" Margin="0,0,10,0" Click="SaveButton_Click" />
+                <Button x:Name="CancelButton" Content="Отмена" Style="{StaticResource SecondaryButton}"
+                        Width="120" Height="42" Click="CancelButton_Click" IsCancel="True" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
