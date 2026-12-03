@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
-using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Win32;
 using ShopApp.Data;
 using ShopApp.Models;
@@ -170,7 +170,7 @@ public partial class ProductEditWindow : Window
             DialogResult = true;
             Close();
         }
-        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (DbUpdateException)
         {
             ShowError("Товар с таким артикулом уже существует. Укажите другой артикул.", ArticleBox);
         }

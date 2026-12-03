@@ -1,146 +1,182 @@
-using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 using ShopApp.Models;
 
 namespace ShopApp.Data;
 
 public static class OrderRepository
 {
-    private const string SelectSql = """
-        SELECT o.OrderID, o.OrderNumber, o.OrderDate, o.DeliveryDate,
-               o.PickupPointID,
-               pp.PostalCode + N', ' + pp.Address AS PickupAddress,
-               o.UserID, u.FullName, o.ReceiveCode,
-               o.StatusID, st.StatusName,
-               ISNULL((
-                   SELECT STRING_AGG(p.Article + N' × ' + CAST(oi.Quantity AS nvarchar(10)), N'; ')
-                   FROM OrderItems oi
-                   JOIN Products p ON p.ProductID = oi.ProductID
-                   WHERE oi.OrderID = o.OrderID
-               ), N'') AS ItemsDisplay
-        FROM Orders o
-        JOIN PickupPoints pp ON pp.PickupPointID = o.PickupPointID
-        JOIN Users u ON u.UserID = o.UserID
-        JOIN OrderStatuses st ON st.StatusID = o.StatusID
-        """;
-
     public static List<Order> GetAll()
     {
-        var orders = new List<Order>();
-        using var connection = Database.CreateConnection();
-        using var command = new SqlCommand(SelectSql + " ORDER BY o.OrderNumber;", connection);
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
-        {
-            orders.Add(Map(reader));
-        }
+        using var db = Database.CreateContext();
 
-        return orders;
+        var rows = (from o in db.Orders.AsNoTracking()
+                    join pp in db.PickupPoints on o.PickupPointID equals pp.PickupPointID
+                    join u in db.Users on o.UserID equals u.UserID
+                    join st in db.OrderStatuses on o.StatusID equals st.StatusID
+                    orderby o.OrderNumber
+                    select new
+                    {
+                        o.OrderID,
+                        o.OrderNumber,
+                        o.OrderDate,
+                        o.DeliveryDate,
+                        o.PickupPointID,
+                        pp.PostalCode,
+                        pp.Address,
+                        o.UserID,
+                        u.FullName,
+                        o.ReceiveCode,
+                        o.StatusID,
+                        st.StatusName
+                    }).ToList();
+
+        var itemsDisplay = LoadItemsDisplay(db, rows.Select(r => r.OrderID).ToList());
+
+        return rows.Select(r => new Order
+        {
+            OrderID = r.OrderID,
+            OrderNumber = r.OrderNumber,
+            OrderDate = r.OrderDate,
+            DeliveryDate = r.DeliveryDate,
+            PickupPointID = r.PickupPointID,
+            PickupAddress = BuildPickupAddress(r.PostalCode, r.Address),
+            UserID = r.UserID,
+            CustomerName = r.FullName,
+            ReceiveCode = r.ReceiveCode,
+            StatusID = r.StatusID,
+            StatusName = r.StatusName.Trim(),
+            ItemsDisplay = itemsDisplay.GetValueOrDefault(r.OrderID, string.Empty)
+        }).ToList();
     }
 
     public static Order? GetById(int orderId)
     {
-        using var connection = Database.CreateConnection();
-        using var command = new SqlCommand(SelectSql + " WHERE o.OrderID = @id;", connection);
-        command.Parameters.AddWithValue("@id", orderId);
-        using var reader = command.ExecuteReader();
-        return reader.Read() ? Map(reader) : null;
+        using var db = Database.CreateContext();
+
+        var row = (from o in db.Orders.AsNoTracking()
+                   join pp in db.PickupPoints on o.PickupPointID equals pp.PickupPointID
+                   join u in db.Users on o.UserID equals u.UserID
+                   join st in db.OrderStatuses on o.StatusID equals st.StatusID
+                   where o.OrderID == orderId
+                   select new
+                   {
+                       o.OrderID,
+                       o.OrderNumber,
+                       o.OrderDate,
+                       o.DeliveryDate,
+                       o.PickupPointID,
+                       pp.PostalCode,
+                       pp.Address,
+                       o.UserID,
+                       u.FullName,
+                       o.ReceiveCode,
+                       o.StatusID,
+                       st.StatusName
+                   }).FirstOrDefault();
+
+        if (row is null)
+        {
+            return null;
+        }
+
+        var itemsDisplay = LoadItemsDisplay(db, new List<int> { orderId });
+
+        return new Order
+        {
+            OrderID = row.OrderID,
+            OrderNumber = row.OrderNumber,
+            OrderDate = row.OrderDate,
+            DeliveryDate = row.DeliveryDate,
+            PickupPointID = row.PickupPointID,
+            PickupAddress = BuildPickupAddress(row.PostalCode, row.Address),
+            UserID = row.UserID,
+            CustomerName = row.FullName,
+            ReceiveCode = row.ReceiveCode,
+            StatusID = row.StatusID,
+            StatusName = row.StatusName.Trim(),
+            ItemsDisplay = itemsDisplay.GetValueOrDefault(orderId, string.Empty)
+        };
     }
 
     public static List<OrderItem> GetItems(int orderId)
     {
-        const string sql = """
-            SELECT oi.OrderItemID, oi.OrderID, oi.ProductID, p.Article, p.Name, p.Price, oi.Quantity
-            FROM OrderItems oi
-            JOIN Products p ON p.ProductID = oi.ProductID
-            WHERE oi.OrderID = @id
-            ORDER BY oi.OrderItemID;
-            """;
+        using var db = Database.CreateContext();
 
-        var items = new List<OrderItem>();
-        using var connection = Database.CreateConnection();
-        using var command = new SqlCommand(sql, connection);
-        command.Parameters.AddWithValue("@id", orderId);
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
-        {
-            items.Add(new OrderItem
-            {
-                OrderItemID = reader.GetInt32(0),
-                OrderID = reader.GetInt32(1),
-                ProductID = reader.GetInt32(2),
-                Article = reader.GetString(3),
-                ProductName = reader.GetString(4),
-                Price = reader.GetDecimal(5),
-                Quantity = reader.GetInt32(6)
-            });
-        }
-
-        return items;
+        return (from i in db.OrderItems.AsNoTracking()
+                join p in db.Products on i.ProductID equals p.ProductID
+                where i.OrderID == orderId
+                orderby i.OrderItemID
+                select new OrderItem
+                {
+                    OrderItemID = i.OrderItemID,
+                    OrderID = i.OrderID,
+                    ProductID = i.ProductID,
+                    Article = p.Article,
+                    ProductName = p.Name,
+                    Price = p.Price,
+                    Quantity = i.Quantity
+                }).ToList();
     }
 
     public static int GetNextNumber()
     {
-        using var connection = Database.CreateConnection();
-        using var command = new SqlCommand("SELECT ISNULL(MAX(OrderNumber), 0) + 1 FROM Orders;", connection);
-        return Convert.ToInt32(command.ExecuteScalar());
+        using var db = Database.CreateContext();
+        return GetNextNumber(db);
     }
 
     public static void Save(Order order, IEnumerable<OrderItem> items)
     {
-        using var connection = Database.CreateConnection();
-        using var transaction = connection.BeginTransaction();
+        using var db = Database.CreateContext();
+        using var transaction = db.Database.BeginTransaction();
+
         try
         {
             if (order.OrderID == 0)
             {
-                using var numberCommand = new SqlCommand(
-                    "SELECT ISNULL(MAX(OrderNumber), 0) + 1 FROM Orders;", connection, transaction);
-                order.OrderNumber = Convert.ToInt32(numberCommand.ExecuteScalar());
+                order.OrderNumber = GetNextNumber(db);
 
-                const string insertSql = """
-                    INSERT INTO Orders (OrderNumber, OrderDate, DeliveryDate, PickupPointID, UserID, ReceiveCode, StatusID)
-                    OUTPUT INSERTED.OrderID
-                    VALUES (@number, @orderDate, @deliveryDate, @pickupPointId, @userId, @receiveCode, @statusId);
-                    """;
-                using var insertCommand = new SqlCommand(insertSql, connection, transaction);
-                AddOrderParameters(insertCommand, order);
-                order.OrderID = Convert.ToInt32(insertCommand.ExecuteScalar());
+                var entity = new Order
+                {
+                    OrderNumber = order.OrderNumber,
+                    OrderDate = order.OrderDate.Date,
+                    DeliveryDate = order.DeliveryDate.Date,
+                    PickupPointID = order.PickupPointID,
+                    UserID = order.UserID,
+                    ReceiveCode = order.ReceiveCode,
+                    StatusID = order.StatusID
+                };
+
+                db.Orders.Add(entity);
+                db.SaveChanges();
+                order.OrderID = entity.OrderID;
             }
             else
             {
-                const string updateSql = """
-                    UPDATE Orders SET
-                        OrderDate = @orderDate,
-                        DeliveryDate = @deliveryDate,
-                        PickupPointID = @pickupPointId,
-                        UserID = @userId,
-                        ReceiveCode = @receiveCode,
-                        StatusID = @statusId
-                    WHERE OrderID = @id;
-                    """;
-                using var updateCommand = new SqlCommand(updateSql, connection, transaction);
-                AddOrderParameters(updateCommand, order);
-                updateCommand.Parameters.AddWithValue("@id", order.OrderID);
-                updateCommand.ExecuteNonQuery();
+                var entity = db.Orders.FirstOrDefault(o => o.OrderID == order.OrderID)
+                    ?? throw new InvalidOperationException("Заказ с указанным кодом не найден.");
+
+                entity.OrderDate = order.OrderDate.Date;
+                entity.DeliveryDate = order.DeliveryDate.Date;
+                entity.PickupPointID = order.PickupPointID;
+                entity.UserID = order.UserID;
+                entity.ReceiveCode = order.ReceiveCode;
+                entity.StatusID = order.StatusID;
+
+                db.SaveChanges();
             }
 
-            using (var deleteCommand = new SqlCommand(
-                       "DELETE FROM OrderItems WHERE OrderID = @id;", connection, transaction))
-            {
-                deleteCommand.Parameters.AddWithValue("@id", order.OrderID);
-                deleteCommand.ExecuteNonQuery();
-            }
+            // Состав заказа заменяется целиком, как и в исходной реализации.
+            db.OrderItems.Where(i => i.OrderID == order.OrderID).ExecuteDelete();
 
-            foreach (var item in items)
+            var newItems = items.Select(i => new OrderItem
             {
-                using var itemCommand = new SqlCommand(
-                    "INSERT INTO OrderItems (OrderID, ProductID, Quantity) VALUES (@orderId, @productId, @quantity);",
-                    connection, transaction);
-                itemCommand.Parameters.AddWithValue("@orderId", order.OrderID);
-                itemCommand.Parameters.AddWithValue("@productId", item.ProductID);
-                itemCommand.Parameters.AddWithValue("@quantity", item.Quantity);
-                itemCommand.ExecuteNonQuery();
-            }
+                OrderID = order.OrderID,
+                ProductID = i.ProductID,
+                Quantity = i.Quantity
+            }).ToList();
+
+            db.OrderItems.AddRange(newItems);
+            db.SaveChanges();
 
             transaction.Commit();
         }
@@ -153,39 +189,42 @@ public static class OrderRepository
 
     public static void Delete(int orderId)
     {
-        using var connection = Database.CreateConnection();
-        using var command = new SqlCommand("DELETE FROM Orders WHERE OrderID = @id;", connection);
-        command.Parameters.AddWithValue("@id", orderId);
-        command.ExecuteNonQuery();
-    }
+        using var db = Database.CreateContext();
 
-    private static void AddOrderParameters(SqlCommand command, Order order)
-    {
-        command.Parameters.AddWithValue("@number", order.OrderNumber);
-        command.Parameters.AddWithValue("@orderDate", order.OrderDate.Date);
-        command.Parameters.AddWithValue("@deliveryDate", order.DeliveryDate.Date);
-        command.Parameters.AddWithValue("@pickupPointId", order.PickupPointID);
-        command.Parameters.AddWithValue("@userId", order.UserID);
-        command.Parameters.AddWithValue("@receiveCode", order.ReceiveCode);
-        command.Parameters.AddWithValue("@statusId", order.StatusID);
-    }
-
-    private static Order Map(SqlDataReader reader)
-    {
-        return new Order
+        var entity = db.Orders.FirstOrDefault(o => o.OrderID == orderId);
+        if (entity is null)
         {
-            OrderID = reader.GetInt32(0),
-            OrderNumber = reader.GetInt32(1),
-            OrderDate = reader.GetDateTime(2),
-            DeliveryDate = reader.GetDateTime(3),
-            PickupPointID = reader.GetInt32(4),
-            PickupAddress = reader.GetString(5),
-            UserID = reader.GetInt32(6),
-            CustomerName = reader.GetString(7),
-            ReceiveCode = reader.GetString(8),
-            StatusID = reader.GetInt32(9),
-            StatusName = reader.GetString(10).Trim(),
-            ItemsDisplay = reader.GetString(11)
-        };
+            return;
+        }
+
+        // Позиции удаляются каскадно на стороне SQL Server (ON DELETE CASCADE).
+        db.Orders.Remove(entity);
+        db.SaveChanges();
     }
+
+    private static int GetNextNumber(ShopDbContext db) =>
+        (db.Orders.Max(o => (int?)o.OrderNumber) ?? 0) + 1;
+
+    private static Dictionary<int, string> LoadItemsDisplay(ShopDbContext db, List<int> orderIds)
+    {
+        if (orderIds.Count == 0)
+        {
+            return new Dictionary<int, string>();
+        }
+
+        var items = (from i in db.OrderItems.AsNoTracking()
+                     join p in db.Products on i.ProductID equals p.ProductID
+                     where orderIds.Contains(i.OrderID)
+                     select new { i.OrderID, i.OrderItemID, p.Article, i.Quantity }).ToList();
+
+        return items
+            .GroupBy(i => i.OrderID)
+            .ToDictionary(
+                g => g.Key,
+                g => string.Join("; ", g.OrderBy(i => i.OrderItemID)
+                    .Select(i => i.Article + " × " + i.Quantity)));
+    }
+
+    private static string BuildPickupAddress(string? postalCode, string address) =>
+        string.IsNullOrWhiteSpace(postalCode) ? address : postalCode + ", " + address;
 }
