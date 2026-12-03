@@ -1,57 +1,66 @@
-using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 using ShopApp.Models;
 
 namespace ShopApp.Data;
 
 public static class LookupRepository
 {
-    public static List<LookupItem> GetCategories() =>
-        GetLookup("SELECT CategoryID, Name FROM Categories ORDER BY Name;");
+    public static List<LookupItem> GetCategories()
+    {
+        using var db = Database.CreateContext();
+        return db.Categories.AsNoTracking()
+            .OrderBy(c => c.Name)
+            .Select(c => new LookupItem { Id = c.CategoryID, Name = c.Name })
+            .ToList();
+    }
 
-    public static List<LookupItem> GetSuppliers() =>
-        GetLookup("SELECT SupplierID, Name FROM Suppliers ORDER BY Name;");
+    public static List<LookupItem> GetSuppliers()
+    {
+        using var db = Database.CreateContext();
+        return db.Suppliers.AsNoTracking()
+            .OrderBy(s => s.Name)
+            .Select(s => new LookupItem { Id = s.SupplierID, Name = s.Name })
+            .ToList();
+    }
 
-    public static List<LookupItem> GetManufacturers() =>
-        GetLookup("SELECT ManufacturerID, Name FROM Manufacturers ORDER BY Name;");
+    public static List<LookupItem> GetManufacturers()
+    {
+        using var db = Database.CreateContext();
+        return db.Manufacturers.AsNoTracking()
+            .OrderBy(m => m.Name)
+            .Select(m => new LookupItem { Id = m.ManufacturerID, Name = m.Name })
+            .ToList();
+    }
 
-    public static List<LookupItem> GetUnits() =>
-        GetLookup("SELECT UnitID, Name FROM Units ORDER BY Name;");
+    public static List<LookupItem> GetUnits()
+    {
+        using var db = Database.CreateContext();
+        return db.Units.AsNoTracking()
+            .OrderBy(u => u.Name)
+            .Select(u => new LookupItem { Id = u.UnitID, Name = u.Name })
+            .ToList();
+    }
 
-    public static List<LookupItem> GetStatuses() =>
-        GetLookup("SELECT StatusID, StatusName FROM OrderStatuses ORDER BY StatusID;");
+    public static List<LookupItem> GetStatuses()
+    {
+        using var db = Database.CreateContext();
+        return db.OrderStatuses.AsNoTracking()
+            .OrderBy(s => s.StatusID)
+            .Select(s => new LookupItem { Id = s.StatusID, Name = s.StatusName })
+            .ToList();
+    }
 
     public static List<PickupPoint> GetPickupPoints()
     {
-        var points = new List<PickupPoint>();
-        using var connection = Database.CreateConnection();
-        using var command = new SqlCommand(
-            "SELECT PickupPointID, PostalCode, Address FROM PickupPoints ORDER BY PickupPointID;",
-            connection);
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
-        {
-            points.Add(new PickupPoint
+        using var db = Database.CreateContext();
+        return db.PickupPoints.AsNoTracking()
+            .OrderBy(p => p.PickupPointID)
+            .Select(p => new PickupPoint
             {
-                PickupPointID = reader.GetInt32(0),
-                PostalCode = reader.IsDBNull(1) ? string.Empty : reader.GetString(1),
-                Address = reader.GetString(2)
-            });
-        }
-
-        return points;
-    }
-
-    private static List<LookupItem> GetLookup(string sql)
-    {
-        var items = new List<LookupItem>();
-        using var connection = Database.CreateConnection();
-        using var command = new SqlCommand(sql, connection);
-        using var reader = command.ExecuteReader();
-        while (reader.Read())
-        {
-            items.Add(new LookupItem { Id = reader.GetInt32(0), Name = reader.GetString(1) });
-        }
-
-        return items;
+                PickupPointID = p.PickupPointID,
+                PostalCode = p.PostalCode ?? string.Empty,
+                Address = p.Address
+            })
+            .ToList();
     }
 }
